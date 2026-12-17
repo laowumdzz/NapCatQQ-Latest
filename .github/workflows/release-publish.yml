@@ -68,13 +68,13 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # QQ 9.9.31.49738; SHA256 matches the microsoft/winget-pkgs installer manifest.
-      QQ_URL: https://github.com/Rodert/qq-versions/releases/download/qq-packages-20260528-3e8913a2/QQ_9.9.31_260528_x64_01.exe
-      QQ_SHA256: 0beb5cb4ff776cba822caa0abadbd53f5892f12628a86dabea1b372c82c086bc
+      QQ_VERSION: "9.9.38_261207"
       NODE_VERSION: '22.11.0'
     steps:
       - uses: actions/checkout@v5
         with:
           ref: ${{ inputs.version }}
+          lfs: '/install_package'
 
       - name: Download Artifacts
         uses: actions/download-artifact@v7
@@ -85,12 +85,6 @@ jobs:
         run: |
           sudo apt update
           sudo apt install -y aria2 unzip zip p7zip-full curl jq
-
-      - name: Generate download cache key
-        id: download-cache-key
-        run: |
-          DOWNLOAD_HASH=$(printf '%s\n' "$QQ_URL" "$QQ_SHA256" "$NODE_VERSION" | sha256sum | cut -d ' ' -f 1)
-          echo "key=napcat-downloads-v2-$DOWNLOAD_HASH" >> "$GITHUB_OUTPUT"
 
       - name: Cache QQ and Node.js downloads
         id: cache-downloads
@@ -106,19 +100,9 @@ jobs:
           mkdir -p /tmp/napcat-downloads
           cd /tmp/napcat-downloads
 
-          echo "Downloading QQ installer..."
-          # Retry download errors, including HTTP 404 responses.
-          curl --fail --location --retry 5 --retry-all-errors --retry-delay 5 \
-            --connect-timeout 30 --max-time 600 --user-agent "Mozilla/5.0" \
-            --output "QQ_x64.exe" "$QQ_URL"
-
           NODE_URL="https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-win-x64.zip"
           echo "Downloading Node.js $NODE_VERSION..."
           aria2c -x1 -s1 -k1M -o "node-win-x64.zip" "$NODE_URL"
-
-      - name: Verify QQ installer
-        run: |
-          echo "$QQ_SHA256  /tmp/napcat-downloads/QQ_x64.exe" | sha256sum --check --strict -
 
       - name: Assemble NapCat.Shell.Windows.Node.zip
         run: |
@@ -131,7 +115,7 @@ jobs:
           # -----------------------------
           QQ_EXTRACT="$TMPDIR/qq_extracted"
           mkdir -p "$QQ_EXTRACT"
-          7z x -y -o"$QQ_EXTRACT" "$CACHE_DIR/QQ_x64.exe" >/dev/null
+          7z x -y -o"$QQ_EXTRACT" "/install_package/QQ_$QQ_VERSION_x64_01.exe" >/dev/null
 
           # -----------------------------
           # 2) 解压 Node.js Windows x64
@@ -234,10 +218,6 @@ jobs:
         with:
           path: ./artifacts
 
-      - name: Download NapCat.Shell.Windows.OneKey.zip
-        run: |
-            curl -L -o NapCat.Shell.Windows.OneKey.zip https://github.com/NapNeko/NapCatResource/raw/main/NapCat.Shell.Windows.OneKey.zip
-
       - name: Zip Artifacts
         run: |
             cd artifacts
@@ -266,7 +246,6 @@ jobs:
             NapCat.Shell.Windows.Node.zip
             NapCat.Framework.zip
             NapCat.Shell.zip
-            NapCat.Shell.Windows.OneKey.zip
           draft: false
 
       - name: Setup pnpm
@@ -294,7 +273,7 @@ jobs:
               }
           }' > apifox_payload.json
 
-          curl --location -g --request POST 'https://api.apifox.com/v1/projects/5348325/import-openapi?locale=zh-CN' \
+          curl --location -g --request POST 'https://api.apifox.com/v1/projects/9140842/import-openapi?locale=zh-CN' \
           --header 'X-Apifox-Api-Version: 2024-03-28' \
           --header "Authorization: Bearer $APIFOX_TOKEN" \
           --header 'Content-Type: application/json' \
@@ -328,14 +307,14 @@ jobs:
             git push origin HEAD:main || git push origin HEAD:master
           fi
 
-      - name: Trigger downstream release workflows
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VERSION: ${{ inputs.version }}
-        run: |
-          echo "Triggering release-downstream workflow with tag_name=${VERSION}"
-          curl -X POST \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/${{ github.repository }}/actions/workflows/release-downstream.yml/dispatches \
-            -d "{\"ref\":\"main\",\"inputs\":{\"tag_name\":\"${VERSION}\"}}"
+#      - name: Trigger downstream release workflows
+#        env:
+#          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+#          VERSION: ${{ inputs.version }}
+#        run: |
+#          echo "Triggering release-downstream workflow with tag_name=${VERSION}"
+#          curl -X POST \
+#            -H "Accept: application/vnd.github+json" \
+#            -H "Authorization: Bearer $GH_TOKEN" \
+#            https://api.github.com/repos/${{ github.repository }}/actions/workflows/release-downstream.yml/dispatches \
+#            -d "{\"ref\":\"main\",\"inputs\":{\"tag_name\":\"${VERSION}\"}}"
