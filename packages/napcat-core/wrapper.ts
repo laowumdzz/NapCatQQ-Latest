@@ -25,7 +25,7 @@ import { NodeIKernelSearchService } from './services/NodeIKernelSearchService';
 import { NodeIKernelCollectionService } from './services/NodeIKernelCollectionService';
 import { NodeIKernelRecentContactService } from './services/NodeIKernelRecentContactService';
 import { NodeIKernelMSFService } from './services/NodeIKernelMSFService';
-import { NodeIkernelTestPerformanceService } from './services/NodeIkernelTestPerformanceService';
+import { NodeIKernelTestPerformanceService } from './services/NodeIKernelTestPerformanceService';
 import { NodeIKernelECDHService } from './services/NodeIKernelECDHService';
 import { NodeIO3MiscService } from './services/NodeIO3MiscService';
 import { NodeIKernelFlashTransferService } from './services/NodeIKernelFlashTransferService';
@@ -320,7 +320,7 @@ export interface NodeIQQNTWrapperSession {
   /**
    * @deprecated
    */
-  getTestPerformanceService (): NodeIkernelTestPerformanceService;
+  getTestPerformanceService (): NodeIKernelTestPerformanceService;
 
   getQQPlayService (): NodeIKernelQQPlayService;
 
