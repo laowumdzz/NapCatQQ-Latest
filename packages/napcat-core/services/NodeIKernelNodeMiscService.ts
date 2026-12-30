@@ -9,6 +9,9 @@ export interface NodeIKernelNodeMiscService {
 
   wantWinScreenOCR (imagepath: string): Promise<GeneralCallResult>;
 
+  /**
+   * @deprecated
+   */
   SendMiniAppMsg (arg1: string, arg2: string, arg3: string): unknown;
 
   startNewMiniApp (appfile: string, params: string): unknown;
