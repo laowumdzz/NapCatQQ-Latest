@@ -1,19 +1,51 @@
 import { NodeIDependsAdapter, NodeIDispatcherAdapter, NodeIGlobalAdapter } from './adapters';
 import {
   GeneralCallResult,
+  NodeIKernelAIService,
+  NodeIKernelAVSDKService,
+  NodeIKernelApiSixService,
+  NodeIKernelAddBuddyService,
   NodeIKernelAvatarService,
+  NodeIKernelBatchTransferService,
+  NodeIKernelBatchUploadService,
+  NodeIKernelBdhUploadService,
+  NodeIKernelBizKitService,
   NodeIKernelBuddyService,
+  NodeIKernelDataReportService,
+  NodeIKernelDirectSessionService,
+  NodeIKernelEmojiService,
+  NodeIKernelFeedService,
+  NodeIKernelFileAutoDownloadService,
+  NodeIKernelFileBridgeHostService,
+  NodeIKernelFileRelayClientService,
   NodeIKernelGroupService,
+  NodeIKernelGroupSchoolService,
+  NodeIKernelGuildFileTransferService,
+  NodeIKernelGuildMsgService,
+  NodeIKernelGuildService,
+  NodeIKernelGProGuildMsgService,
   NodeIKernelLoginService,
   NodeIKernelMsgService,
+  NodeIKernelPerfService,
   NodeIKernelProfileLikeService,
   NodeIKernelProfileService,
+  NodeIKernelPYMKService,
+  NodeIKernelRemotingMe2MeHostService,
+  NodeIKernelRemotingMe2MeService,
   NodeIKernelRichMediaService,
   NodeIKernelRobotService,
   NodeIKernelSessionListener,
+  NodeIKernelShareService,
   NodeIKernelStorageCleanService,
+  NodeIKernelTestPerformanceService,
   NodeIKernelTicketService,
   NodeIKernelTipOffService,
+  NodeIKernelVasClubService,
+  NodeIKernelVasGroupService,
+  NodeIKernelWiFiPhotoClientService,
+  NodeIKernelYellowFaceService,
+  NodeIQQEmailService,
+  NodeIShareToWechatService,
 } from '@/napcat-core/index';
 import { NodeIKernelNodeMiscService } from './services/NodeIKernelNodeMiscService';
 import { NodeIKernelUixConvertService } from './services/NodeIKernelUixConvertService';
@@ -25,7 +57,6 @@ import { NodeIKernelSearchService } from './services/NodeIKernelSearchService';
 import { NodeIKernelCollectionService } from './services/NodeIKernelCollectionService';
 import { NodeIKernelRecentContactService } from './services/NodeIKernelRecentContactService';
 import { NodeIKernelMSFService } from './services/NodeIKernelMSFService';
-import { NodeIKernelTestPerformanceService } from './services/NodeIKernelTestPerformanceService';
 import { NodeIKernelECDHService } from './services/NodeIKernelECDHService';
 import { NodeIO3MiscService } from './services/NodeIO3MiscService';
 import { NodeIKernelFlashTransferService } from './services/NodeIKernelFlashTransferService';
@@ -34,7 +65,6 @@ import { NodeIKernelBaseEmojiService } from './services/NodeIKernelBaseEmojiServ
 import { NodeIKernelSettingService } from './services/NodeIKernelSettingService';
 import { NodeIKernelFileAssistantService } from './services/NodeIKernelFileAssistantService';
 import { NodeIKernelDbToolsService } from './services/NodeIKernelDbToolsService';
-import { NodeIYellowFaceService } from './services/NodeIYellowFaceService';
 import { NodeIKernelQiDianService } from './services/NodeIKernelQiDianService';
 import { NodeIKernelSkinService } from './services/NodeIKernelSkinService';
 import { NodeIKernelQQPlayService } from './services/NodeIKernelQQPlayService';
@@ -231,6 +261,8 @@ export interface NodeIQQNTWrapperSession {
 
   getAccountPath (arg: unknown): string;
 
+  getSessionId (): string;
+
   updateTicket (arg: unknown): void;
 
   // === SSO/Network dispatch ===
@@ -257,9 +289,7 @@ export interface NodeIQQNTWrapperSession {
   setOnWeakNetChanged (arg: unknown): void;
 
   // === Service getters ===
-  getBdhUploadService (): unknown;
-
-  getECDHService (): NodeIKernelECDHService;
+  getBdhUploadService (): NodeIKernelBdhUploadService;
 
   getMsgService (): NodeIKernelMsgService;
 
@@ -295,15 +325,11 @@ export interface NodeIQQNTWrapperSession {
 
   getFlashTransferService (): NodeIKernelFlashTransferService;
 
-  getDirectSessionService (): unknown;
-
   getRDeliveryService (): NodeIKernelRDeliveryService;
 
   getAvatarService (): NodeIKernelAvatarService;
 
-  getFeedChannelService (): unknown;
-
-  getYellowFaceService (): NodeIYellowFaceService;
+  getYellowFaceService (): NodeIKernelYellowFaceService;
 
   getCollectionService (): NodeIKernelCollectionService;
 
@@ -313,13 +339,8 @@ export interface NodeIQQNTWrapperSession {
 
   getFileAssistantService (): NodeIKernelFileAssistantService;
 
-  getGuildService (): unknown;
-
   getSkinService (): NodeIKernelSkinService;
 
-  /**
-   * @deprecated
-   */
   getTestPerformanceService (): NodeIKernelTestPerformanceService;
 
   getQQPlayService (): NodeIKernelQQPlayService;
@@ -334,11 +355,11 @@ export interface NodeIQQNTWrapperSession {
 
   getGroupTabService (): NodeIKernelGroupTabService;
 
-  getGroupSchoolService (): unknown;
+  getGroupSchoolService (): NodeIKernelGroupSchoolService;
 
   getLiteBusinessService (): NodeIKernelLiteBusinessService;
 
-  getGuildMsgService (): unknown;
+  getGuildMsgService (): NodeIKernelGuildMsgService;
 
   getLockService (): NodeIKernelLockService;
 
@@ -349,7 +370,7 @@ export interface NodeIQQNTWrapperSession {
    */
   getGuildHotUpdateService (): unknown;
 
-  getAVSDKService (): unknown;
+  getAVSDKService (): NodeIKernelAVSDKService;
 
   getRecentContactService (): NodeIKernelRecentContactService;
 
@@ -363,19 +384,72 @@ export interface NodeIQQNTWrapperSession {
 
   getPublicAccountService (): NodeIKernelPublicAccountService;
 
-  getThirdPartySigService (): NodeIKernelThirdPartySigService;
-
   getUnifySearchService (): NodeIKernelUnifySearchService;
 
   getVasSystemUpdateService (): NodeIKernelVasSystemUpdateService;
 
   getPersonalAlbumService (): NodeIKernelPersonalAlbumService;
 
-  getGProGuildMsgService (): unknown;
+  getFileBridgeHostService (): NodeIKernelFileBridgeHostService;
 
-  getFileBridgeHostService (): unknown;
+  getWiFiPhotoClientService (): NodeIKernelWiFiPhotoClientService;
 
-  getWiFiPhotoClientService (): unknown;
+  // === 以下 getter 此前声明缺失, 按 wrapper.node 注册顺序补齐 ===
+  getDataReportService (): NodeIKernelDataReportService;
+
+  getVasGroupService (): NodeIKernelVasGroupService;
+
+  getBatchUploadService (): NodeIKernelBatchUploadService;
+
+  getQQEmailService (): NodeIQQEmailService;
+
+  getShareToWechatService (): NodeIShareToWechatService;
+
+  getRemotingMe2MeHostService (): NodeIKernelRemotingMe2MeHostService;
+
+  getRemotingMe2MeService (): NodeIKernelRemotingMe2MeService;
+
+  getAddBuddyService (): NodeIKernelAddBuddyService;
+
+  getFileAutoDownloadService (): NodeIKernelFileAutoDownloadService;
+
+  getFileRelayClientService (): NodeIKernelFileRelayClientService;
+
+  getPerfService (): NodeIKernelPerfService;
+
+  getAIService (): NodeIKernelAIService;
+
+  getShareService (): NodeIKernelShareService;
+
+  getEmojiService (): NodeIKernelEmojiService;
+
+  getBizKitService (): NodeIKernelBizKitService;
+
+  getPYMKService (): NodeIKernelPYMKService;
+
+  getBatchTransferService (): NodeIKernelBatchTransferService;
+
+  getApiSixService (): NodeIKernelApiSixService;
+
+  getVasClubService (): NodeIKernelVasClubService;
+}
+
+export interface NodeIQQGProWrapperSession {
+  getGProWrapperSession (sessionId: string | number): NodeIQQGProWrapperSession;
+
+  init (arg1: unknown, arg2: unknown, arg3: unknown): unknown;
+
+  getSessionId (): string;
+
+  getGuildService (): NodeIKernelGuildService;
+
+  getGProGuildMsgService (): NodeIKernelGProGuildMsgService;
+
+  getFeedChannelService (): NodeIKernelFeedService;
+
+  getDirectSessionService (): NodeIKernelDirectSessionService;
+
+  getGuildFileTransferService (): NodeIKernelGuildFileTransferService;
 }
 
 export interface EnginInitDesktopConfig {
@@ -395,6 +469,10 @@ export interface EnginInitDesktopConfig {
 export interface NodeIQQNTWrapperEngine {
   get (): NodeIQQNTWrapperEngine;
 
+  getThirdPartySigService (): NodeIKernelThirdPartySigService;
+
+  getECDHService (): NodeIKernelECDHService;
+
   initWithDeskTopConfig (config: EnginInitDesktopConfig, nodeIGlobalAdapter: NodeIGlobalAdapter): void;
 
   initWithMobileConfig (config: unknown, nodeIGlobalAdapter: NodeIGlobalAdapter): void;
@@ -410,6 +488,7 @@ export interface WrapperNodeApi {
   NodeIO3MiscService: NodeIO3MiscService;
   NodeQQNTWrapperUtil: NodeQQNTWrapperUtil;
   NodeIQQNTWrapperSession: NodeIQQNTWrapperSession;
+  NodeIQQGProWrapperSession: NodeIQQGProWrapperSession;
   NodeIQQNTStartupSessionWrapper: NodeIQQNTStartupSessionWrapper;
   NodeIQQNTWrapperEngine: NodeIQQNTWrapperEngine;
   NodeIKernelLoginService: NodeIKernelLoginService;
