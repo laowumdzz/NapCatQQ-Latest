@@ -66,6 +66,34 @@ export * from './NodeIKernelNearbyProService';
 export * from './NodeIKernelAVSDKService';
 export * from './NodeIKernelAddBuddyService';
 export * from './NodeIKernelYellowFaceForManagerService';
+// === New service exports derived from wrapper.node ===
+export * from './NodeIKernelAIService';
+export * from './NodeIKernelApiSixService';
+export * from './NodeIKernelBatchTransferService';
+export * from './NodeIKernelBatchUploadService';
+export * from './NodeIKernelBizKitService';
+export * from './NodeIKernelDataReportService';
+export * from './NodeIKernelFileAutoDownloadService';
+export * from './NodeIKernelFileRelayClientService';
+export * from './NodeIKernelFileRelayHostService';
+export * from './NodeIKernelGProGuildMsgService';
+export * from './NodeIKernelGroupSchoolService';
+export * from './NodeIKernelGuildFileTransferService';
+export * from './NodeIKernelGuildMsgService';
+export * from './NodeIKernelGuildService';
+export * from './NodeIKernelPYMKService';
+export * from './NodeIKernelPerfService';
+export * from './NodeIKernelRemoteFileService';
+export * from './NodeIKernelRemoteStreamService';
+export * from './NodeIKernelRemotingMe2MeHostService';
+export * from './NodeIKernelRemotingMe2MeService';
+export * from './NodeIKernelShareService';
+export * from './NodeIKernelTestPerformanceService';
+export * from './NodeIKernelVasClubService';
+export * from './NodeIKernelVasGroupService';
+export * from './NodeIKernelYellowFaceService';
+export * from './NodeIQQEmailService';
+export * from './NodeIShareToWechatService';
 
 export type ServiceNamingMapping = {
   NodeIKernelAvatarService: NodeIKernelAvatarService;

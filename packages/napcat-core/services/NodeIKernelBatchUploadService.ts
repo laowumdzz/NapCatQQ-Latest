@@ -5,7 +5,7 @@ export interface NodeIKernelBatchUploadService {
 
   getBatchUploadManagerId (arg1: unknown, arg2: unknown): unknown;
 
-  updateTaskInfo (arg1: number): unknown;
+  updateTaskInfo (arg1: number, arg2: unknown): unknown;
 
   updateTaskReadyStatus (arg1: number, arg2: string | number, arg3: string | number, arg4: boolean): unknown;
 
