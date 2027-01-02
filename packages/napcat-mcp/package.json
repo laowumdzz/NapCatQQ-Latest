@@ -1,0 +1,28 @@
+{
+  "name": "napcat-mcp",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Local Model Context Protocol server for NapCat via OneBot 11",
+  "type": "module",
+  "main": "src/index.ts",
+  "bin": "dist/cli.js",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test test/mcp.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1"
+  }
+}
